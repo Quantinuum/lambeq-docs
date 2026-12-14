@@ -1,7 +1,7 @@
-# quartodoc project for the lambeq Python API reference.
-# `quartodoc build` introspects the installed lambeq package (via griffe) and
-# writes .qmd pages into reference/, which `docs-build` (@quantinuum/docs-build)
-# ingests as MDX into the api/ section of the docs.
+# API reference layout (quartodoc's config format) for lambeq.
+# build_api.py (docs-build's apidoc extractor) parses the installed lambeq
+# package with griffe into reference/api.json, which `docs-build`
+# (@quantinuum/docs-build) renders as MDX into the api/ section of the docs.
 #
 # Module paths mirror the `.. automodule::` directives of the former Sphinx
 # docs/api/*.rst pages. Multi-submodule pages (backend, core, experimental)

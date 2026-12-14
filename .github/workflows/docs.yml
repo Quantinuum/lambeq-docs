@@ -48,8 +48,8 @@ jobs:
       with:
         quantinuum-ui-ref: ${{ env.QUANTINUUM_UI_REF }}
         generate-tools: "true"
-    # `--full` first runs docs-build: the API reference is built with quartodoc
-    # (quartodoc/), the notebooks are rendered from their stored outputs, and
+    # `--full` first runs docs-build: the API reference is extracted with griffe
+    # (quartodoc/build_api.py), the notebooks are rendered from their stored outputs, and
     # both are merged with the committed MDX prose in docs/. The result is then
     # exported as a static site, rendered as the central documentation site
     # renders it.
