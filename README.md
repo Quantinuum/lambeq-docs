@@ -85,7 +85,7 @@ install pytest in the same environment using pip.
 ## Building documentation
 
 The prose pages are MDX under `docs/`; the notebooks under `docs/` and the API
-reference (from `quartodoc/`) are rendered into MDX at build time. The tooling
+reference (from `api-docs/`) are rendered into MDX at build time. The tooling
 comes from the [documentation-ui](https://github.com/quantinuum-dev/documentation-ui)
 repository: check it out (and build it) beside this one, then from this
 repository's root run:

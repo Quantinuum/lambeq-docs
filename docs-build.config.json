@@ -6,8 +6,8 @@
       "sourceDir": "docs",
       "indexFile": "index.rst",
       "mergedProse": "docs",
-      "quartodoc": "quartodoc",
-      "apiSource": "quartodoc/reference"
+      "apiProject": "api-docs",
+      "apiSource": "api-docs/reference"
     }
   ]
 }

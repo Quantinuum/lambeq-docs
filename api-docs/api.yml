@@ -1,0 +1,66 @@
+# API reference layout for lambeq. build_api.py (docs-build's apidoc extractor)
+# parses the installed lambeq package with griffe into reference/api.json, which
+# `docs-build` (@quantinuum/docs-build) renders as MDX into the api/ section of
+# the docs.
+#
+# Module paths mirror the `.. automodule::` directives of the former Sphinx
+# docs/api/*.rst pages. Multi-submodule pages (backend, core, experimental)
+# list each submodule; they are recombined into one page per top-level module
+# during ingest.
+#
+# Per-item `include_imports: true` is set ONLY on the aggregator modules that
+# re-export members via `__all__` (ansatz, bobcat, rewrite, text2diagram,
+# tokeniser, training). Leaf submodules (backend.*, core.*) define their members
+# in place and must NOT use include_imports, otherwise their imported typing
+# names (e.g. Callable) are picked up too.
+package: lambeq
+# lambeq docstrings are numpydoc-style (the default; stated explicitly because
+# the sibling projects override it to google/sphinx).
+parser: numpy
+sections:
+  - title: lambeq.ansatz
+    contents:
+      - name: ansatz
+        include_imports: true
+  - title: lambeq.backend
+    contents:
+      - backend.grammar
+      - backend.tensor
+      - backend.quantum
+      - backend.numerical_backend
+      - backend.converters.discopy
+      - backend.converters.tk
+      - backend.pennylane
+      - backend.drawing
+      - backend.snake_removal
+  - title: lambeq.bobcat
+    contents:
+      - name: bobcat
+        include_imports: true
+  - title: lambeq.core
+    contents:
+      - core.globals
+      - core.types
+      - core.utils
+  - title: lambeq.experimental
+    # SKIPPED: lambeq/experimental/ is a PEP 420 namespace package (no
+    # __init__.py), which griffe 0.49 couldn't traverse statically. Runtime
+    # import works, so Sphinx autodoc handled it; revisit with griffe 2, or add a
+    # lambeq experimental/__init__.py upstream.
+    contents: []
+  - title: lambeq.rewrite
+    contents:
+      - name: rewrite
+        include_imports: true
+  - title: lambeq.text2diagram
+    contents:
+      - name: text2diagram
+        include_imports: true
+  - title: lambeq.tokeniser
+    contents:
+      - name: tokeniser
+        include_imports: true
+  - title: lambeq.training
+    contents:
+      - name: training
+        include_imports: true
