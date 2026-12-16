@@ -13,6 +13,7 @@ The following examples demonstrate the usage of the :py:mod:`.training` package 
    ../tutorials/trainer-quantum.ipynb
    ../tutorials/trainer-hybrid.ipynb
    ../tutorials/discocirc-mc-task.ipynb
+   ../tutorials/multiclass-classification.ipynb
    manual-training
 
 - :ref:`Classical case <sec-train-tn>`
@@ -30,6 +31,10 @@ The following examples demonstrate the usage of the :py:mod:`.training` package 
 - :ref:`DisCoCirc training <sec-discocirc_training>`
    
   Convert entire paragraphs or documents into :term:`DisCoCirc` circuits and train them with ``lambeq``'s :py:class:`~lambeq.training.PennyLaneModel`.
+
+- :ref:`Multiclass classification <sec-train-multiclass>`
+
+  Train a four-class model with a two-qubit output register and a PyTorch cross-entropy loss.
 
 - :ref:`Manual pipeline <sec-manual-training>`
 
